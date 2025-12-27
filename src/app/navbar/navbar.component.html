@@ -1,0 +1,101 @@
+<nav class="navbar navbar-expand-lg navbar-dark shadow"
+     style="background: linear-gradient(135deg, #1F2937 0%, #111827 100%);"
+     *ngIf="isAuthenticated">
+  <div class="container-fluid">
+    <a class="navbar-brand fw-bold text-white" routerLink="/dashboard">
+      <i class="bi bi-bank2 me-2 text-danger"></i>
+      Digital Banking
+    </a>
+
+    <button class="navbar-toggler border-danger" type="button"
+            data-bs-toggle="collapse"
+            data-bs-target="#navbarSupportedContent">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+
+    <div class="collapse navbar-collapse" id="navbarSupportedContent">
+      <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+
+        <!-- ADMIN MENU -->
+        <ng-container *ngIf="isAdmin">
+          <li class="nav-item">
+            <a class="nav-link fw-semibold text-white"
+               routerLink="/dashboard"
+               routerLinkActive="text-danger"
+               [routerLinkActiveOptions]="{exact: false}">
+              <i class="bi bi-graph-up me-1"></i>
+              Dashboard
+            </a>
+          </li>
+
+          <!-- DROPDOWN avec ng-bootstrap -->
+          <li class="nav-item" ngbDropdown>
+            <a class="nav-link fw-semibold text-white"
+               ngbDropdownToggle
+               style="cursor: pointer;">
+              <i class="bi bi-people me-1"></i>
+              Clients
+            </a>
+            <ul class="dropdown-menu border-0 shadow" ngbDropdownMenu>
+              <li>
+                <a class="dropdown-item"
+                   routerLink="/clients"
+                   ngbDropdownItem>
+                  <i class="bi bi-search me-2 text-danger"></i>
+                  Rechercher clients
+                </a>
+              </li>
+              <li>
+                <a class="dropdown-item"
+                   routerLink="/new-client"
+                   ngbDropdownItem>
+                  <i class="bi bi-person-plus me-2 text-danger"></i>
+                  Nouveau client
+                </a>
+              </li>
+            </ul>
+          </li>
+
+          <li class="nav-item">
+            <a class="nav-link fw-semibold text-white"
+               routerLink="/accounts"
+               routerLinkActive="text-danger"
+               [routerLinkActiveOptions]="{exact: false}">
+              <i class="bi bi-wallet2 me-1"></i>
+              Comptes
+            </a>
+          </li>
+        </ng-container>
+
+        <!-- CLIENT MENU -->
+        <ng-container *ngIf="isClient">
+          <li class="nav-item">
+            <a class="nav-link fw-semibold text-white"
+               (click)="goToMyAccounts()"
+               style="cursor: pointer;">
+              <i class="bi bi-wallet2 me-1"></i>
+              Mes comptes
+            </a>
+          </li>
+        </ng-container>
+
+      </ul>
+
+      <!-- USER INFO -->
+      <div class="d-flex align-items-center">
+        <span class="text-white me-3">
+          <i class="bi bi-person-circle me-2"></i>
+          <strong>{{ userName }}</strong>
+          <span class="badge ms-2" [ngClass]="isAdmin ? 'bg-danger' : 'bg-secondary'">
+            {{ isAdmin ? 'Admin' : 'Client' }}
+          </span>
+        </span>
+
+        <button class="btn btn-outline-danger btn-sm fw-semibold" (click)="logout()">
+          <i class="bi bi-box-arrow-right me-1"></i>
+          Déconnexion
+        </button>
+      </div>
+    </div>
+  </div>
+</nav>
